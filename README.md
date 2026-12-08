@@ -7,6 +7,7 @@ Asterisk Monitor, called astmon in this document, is a monitoring tool for Linux
 Both programs are single Python files that use only Python's built-in modules. Nothing has to be downloaded from the internet to install them.
 2. What the agent does
 Open the agent in a browser and you see:
+
 • Server resources: CPU, memory, swap, load average, disk space for every mount, and the Asterisk process.
 • Trunks: SIP registrations and trunk endpoints, with their status and latency.
 • Extensions: a colour-coded grid showing which extensions are online, in use, ringing or offline.
@@ -22,7 +23,7 @@ The health check covers:
 • Asterisk: CLI connection, version, recent restarts, open file limit, active and very long calls, every trunk, extension counts, SIP port.
 • Logs: error counts, log file sizes, log rotation.
 • Software: versions of the OS, PHP, database and Asterisk.
-3. What the central server does
+4. What the central server does
 • Site cards, problems first. Every PBX has a card showing CPU, memory, disk, active calls, trunks up, extensions online and its top problems. Colours show the state: green is healthy, amber is a warning, red is critical, and a hatched navy card is a site that has stopped reporting.
 • Active problems list across all clients, with how long each problem has been open.
 • Search and filters: search by client or site, show problems only, or group the cards by client.
@@ -34,7 +35,7 @@ The health check covers:
 • History: 30 days by default (1 to 365 days is possible), kept in one SQLite database file.
 • Offline detection: a site that sends nothing for about 75 seconds is shown as offline.
 The central server shows problems on screen only. It does not send e-mail or play a sound.
-4. How the pieces fit together
+5. How the pieces fit together
 Each agent sends a small status report (a few kilobytes) to the central server every 15 seconds over HTTP, using a shared key. The agents call out to the central server, so the central server never has to reach into a client network. The only network requirement is that each PBX can reach the central server, normally over a VPN or private network.
 Ports
 • 8765 (TCP): the agent's dashboard, on each PBX. Your team's browsers connect to it. This port was chosen because FreePBX already uses 8088 for its own web server.
@@ -45,7 +46,7 @@ Security
 • The traffic is plain HTTP, so it should only travel over a VPN or private network.
 • Both programs refuse to start on a network address without a password (and without a key, for the central server).
 • Passwords and keys are saved in files that only root can read.
-5. Before you start
+6. Before you start
 Requirements
 • A Linux server with systemd (CentOS, Rocky, Sangoma, Debian or Ubuntu) and root access.
 • Python 3.6 or newer. Check with python3 --version. If it is missing, run yum install python3 or apt install python3.
@@ -61,7 +62,7 @@ The files
 • astmon.py: the agent.
 • astmon_central.py: the central server.
 • install-astmon-agent.sh and install-astmon-central.sh: install scripts (section 9).
-6. Installing the central server manually
+7. Installing the central server manually
 Do this once, on the server that will host the single pane of glass. Run everything as root.
 Step 1. Create a user for the service. It does not need root.
 useradd --system --no-create-home --shell /sbin/nologin astmon
